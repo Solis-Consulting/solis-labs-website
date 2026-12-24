@@ -22,8 +22,7 @@
     var lines = [
       "We Are Solis Labs.",
       "Make the world more navigable.",
-      "One lab. Multiple worlds.",
-      "An NCSSM alumni founding team."
+      "One lab. Multiple worlds."
     ];
     var line = 0;
     window.setInterval(function () {

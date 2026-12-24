@@ -75,7 +75,7 @@ body:has(.page-hero) .site-nav,
 .hero-shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(80, 50, 20, 0.08), rgba(255, 220, 160, 0.05) 40%, rgba(255, 255, 255, 0.18));
+  background: linear-gradient(180deg, rgba(4, 12, 24, 0.42), rgba(4, 12, 24, 0.22) 42%, rgba(4, 12, 24, 0.5));
 }
 .hero-copy { position: relative; z-index: 1; padding: 0 24px; }
 .hero-mark { width: 168px; height: 168px; margin: 0 auto 18px; object-fit: contain; }
@@ -121,6 +121,10 @@ h2 {
   grid-template-columns: repeat(4, 1fr);
   gap: 18px;
   margin-top: 36px;
+}
+.team-row.is-one {
+  grid-template-columns: minmax(0, 280px);
+  justify-content: start;
 }
 .person { text-decoration: none; }
 .person img {
