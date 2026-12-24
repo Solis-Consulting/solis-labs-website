@@ -80,7 +80,7 @@ body:has(.page-hero) .site-nav,
   padding: 0 24px;
   text-shadow: 0 1px 18px rgba(0, 0, 0, 0.45);
 }
-.hero-mark { width: 168px; height: 168px; margin: 0 auto 18px; object-fit: contain; }
+.hero-mark { width: 220px; height: 220px; margin: 0 auto 18px; object-fit: contain; }
 .hero-category {
   margin: 0 0 16px;
   font-size: 13px;
