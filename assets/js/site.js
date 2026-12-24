@@ -20,10 +20,9 @@
   var slogan = document.querySelector("#hero-slogan");
   if (slogan && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     var lines = [
-      "We Are Solis Technologies",
-      "Relationships drive opportunity.",
-      "We build the infrastructure behind them.",
-      "One platform. Built for athletics.",
+      "We Are Solis Labs.",
+      "Make the world more navigable.",
+      "One lab. Multiple worlds.",
       "An NCSSM alumni founding team."
     ];
     var line = 0;
@@ -52,6 +51,6 @@
       String(data.get("query") || "")
     ].join("\n");
     window.location.href = "mailto:contact@solisconsultinggroup.com?subject=" +
-      encodeURIComponent("Solis Technologies") + "&body=" + encodeURIComponent(body);
+      encodeURIComponent("Solis Labs") + "&body=" + encodeURIComponent(body);
   });
 })();
