@@ -9,7 +9,7 @@
   }
 
   var nav = document.querySelector(".site-nav");
-  if (nav && !document.querySelector(".page-hero")) {
+  if (nav) {
     var paintNav = function () {
       nav.classList.toggle("is-solid", window.scrollY > 24);
     };

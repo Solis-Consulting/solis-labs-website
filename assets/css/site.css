@@ -7,17 +7,45 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  background: #d8e6f4 url("../media/solis-labs-poster.jpg") center / cover no-repeat fixed;
+}
 body {
   margin: 0;
-  color: var(--ink);
-  background: #fff;
+  color: #fff;
+  background: transparent;
   font-family: var(--font);
   font-size: 16px;
   line-height: 1.6;
 }
 a { color: inherit; }
 img, video { max-width: 100%; display: block; }
+
+.site-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.site-bg video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  filter: brightness(1.22) contrast(1.08) saturate(1.08);
+}
+.hero,
+.section,
+.page-hero,
+.contractors,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
 
 .site-nav {
   position: fixed;
@@ -30,10 +58,9 @@ img, video { max-width: 100%; display: block; }
   justify-content: space-between;
   padding: 22px 36px;
 }
-body:has(.page-hero) .site-nav,
 .site-nav.is-solid {
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(10px);
+  background: rgba(12, 20, 28, 0.22);
+  backdrop-filter: blur(12px);
 }
 .logo img { width: 72px; height: 52px; object-fit: contain; background: transparent; }
 .nav-links { display: flex; align-items: center; gap: 10px; }
@@ -58,21 +85,14 @@ body:has(.page-hero) .site-nav,
 
 .hero {
   position: relative;
+  z-index: 1;
   min-height: 100vh;
   display: grid;
   place-items: center;
   overflow: hidden;
   color: #fff;
   text-align: center;
-  background: #d8e6f4 url("../media/solis-labs-poster.jpg") center / cover no-repeat;
-}
-.hero video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: brightness(1.22) contrast(1.08) saturate(1.08);
+  background: transparent;
 }
 .hero-copy {
   position: relative;
@@ -103,10 +123,11 @@ body:has(.page-hero) .site-nav,
 .section { padding: 96px 36px; max-width: 1180px; margin: 0 auto; }
 .eyebrow {
   margin: 0 0 12px;
-  color: var(--muted);
+  color: rgba(255, 255, 255, 0.82);
   font-size: 14px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.45);
 }
 h2 {
   margin: 0 0 24px;
@@ -114,8 +135,9 @@ h2 {
   line-height: 1.05;
   letter-spacing: -0.04em;
   font-weight: 600;
+  text-shadow: 0 1px 18px rgba(0, 0, 0, 0.45);
 }
-.prose { max-width: 760px; color: #3d474f; font-size: 18px; }
+.prose { max-width: 760px; color: rgba(255, 255, 255, 0.94); font-size: 18px; text-shadow: 0 1px 14px rgba(0, 0, 0, 0.45); }
 .prose p { margin: 0 0 18px; }
 
 .team-row {
@@ -136,13 +158,14 @@ h2 {
   border-radius: 18px;
   background: #ece7e1;
 }
-.person strong { display: block; margin-top: 12px; font-size: 18px; }
-.person span { color: var(--muted); font-size: 14px; }
+.person strong { display: block; margin-top: 12px; font-size: 18px; text-shadow: 0 1px 14px rgba(0, 0, 0, 0.45); }
+.person span { color: rgba(255, 255, 255, 0.82); font-size: 14px; text-shadow: 0 1px 14px rgba(0, 0, 0, 0.45); }
 .see-all {
   display: inline-block;
   margin-top: 28px;
   text-decoration: none;
   font-weight: 600;
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.45);
 }
 
 .work-list { display: flex; flex-direction: column; gap: 28px; }
@@ -154,7 +177,9 @@ h2 {
   border: 1px solid var(--line);
   border-radius: 24px;
   text-decoration: none;
-  background: #fff;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ink);
+  text-shadow: none;
 }
 .work-card > * { min-width: 0; }
 .work-card h3 { margin: 0 0 8px; font-size: 28px; letter-spacing: -0.03em; }
@@ -181,7 +206,12 @@ h2 {
 .pin.green { background: #3cbf7a; }
 .pin.purple { background: #7b5cff; }
 
-.page-hero { padding: 140px 36px 20px; max-width: 1180px; margin: 0 auto; }
+.page-hero {
+  padding: 140px 36px 20px;
+  max-width: 1180px;
+  margin: 0 auto;
+  text-shadow: 0 1px 18px rgba(0, 0, 0, 0.45);
+}
 .contractors {
   padding: 12px 36px 96px;
   max-width: 1180px;
@@ -227,10 +257,15 @@ h2 {
   border-radius: 20px;
   padding: 22px;
   margin-bottom: 14px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ink);
+  text-shadow: none;
 }
+.card .eyebrow { color: var(--muted); text-shadow: none; }
+.card h3 { margin: 0 0 8px; }
 .card a { color: #b45309; }
 form { display: grid; gap: 12px; }
-label { display: grid; gap: 6px; font-size: 14px; color: var(--muted); }
+label { display: grid; gap: 6px; font-size: 14px; color: rgba(255, 255, 255, 0.86); text-shadow: 0 1px 12px rgba(0, 0, 0, 0.4); }
 input, textarea {
   font: inherit;
   color: var(--ink);
@@ -240,7 +275,7 @@ input, textarea {
   background: #fff;
 }
 textarea { min-height: 120px; resize: vertical; }
-.check { display: flex; gap: 10px; align-items: flex-start; color: var(--ink); }
+.check { display: flex; gap: 10px; align-items: flex-start; color: #fff; text-shadow: 0 1px 12px rgba(0, 0, 0, 0.4); }
 button[type="submit"] {
   justify-self: start;
   border: 0;
@@ -251,19 +286,21 @@ button[type="submit"] {
   font: inherit;
   cursor: pointer;
 }
-.fine { font-size: 13px; color: var(--muted); }
+.fine { font-size: 13px; color: rgba(255, 255, 255, 0.82); text-shadow: 0 1px 12px rgba(0, 0, 0, 0.4); }
 
-.legal h3 { margin: 28px 0 8px; font-size: 20px; }
-.legal p { color: #3d474f; }
+.legal h3 { margin: 28px 0 8px; font-size: 20px; text-shadow: 0 1px 14px rgba(0, 0, 0, 0.45); }
+.legal p { color: rgba(255, 255, 255, 0.94); text-shadow: 0 1px 14px rgba(0, 0, 0, 0.45); }
+.legal a { text-decoration: underline; }
 
 .site-footer {
   display: flex;
   justify-content: space-between;
   gap: 24px;
   padding: 28px 36px 40px;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
+  border-top: 1px solid rgba(255, 255, 255, 0.28);
+  color: rgba(255, 255, 255, 0.86);
   font-size: 14px;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.4);
 }
 .site-footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
 .site-footer a { text-decoration: none; }
@@ -285,5 +322,9 @@ button[type="submit"] {
   .team-row, .work-card, .contact-grid, .split, .logo-grid { grid-template-columns: 1fr 1fr; }
   .contractors { padding-left: 20px; padding-right: 20px; }
   .site-nav, .section, .page-hero, .site-footer { padding-left: 20px; padding-right: 20px; }
-  .hero-mark { width: 120px; height: 120px; }
+  .hero-mark { width: 160px; height: 116px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-bg video { display: none; }
 }
