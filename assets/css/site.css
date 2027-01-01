@@ -84,11 +84,10 @@ img, video { max-width: 100%; display: block; }
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 .logo img {
-  width: 64px;
-  height: 46px;
+  width: 48px;
+  height: 48px;
   object-fit: contain;
   background: transparent;
-  filter: grayscale(1) brightness(1.18) contrast(1.08);
 }
 .nav-links { display: flex; align-items: center; gap: 4px; }
 .nav-links a,
@@ -137,12 +136,11 @@ img, video { max-width: 100%; display: block; }
     0 0 42px rgba(0, 0, 0, 0.45);
 }
 .hero-mark {
-  width: 260px;
-  height: 188px;
+  width: 220px;
+  height: 220px;
   margin: 0 auto 18px;
   object-fit: contain;
   background: transparent;
-  filter: grayscale(1) brightness(1.18) contrast(1.08);
 }
 .hero-category {
   margin: 0 0 16px;
@@ -354,7 +352,7 @@ button[type="submit"] {
   .site-nav { left: 12px; right: 12px; padding-left: 14px; padding-right: 10px; }
   .section, .page-hero, .site-footer { padding-left: 20px; padding-right: 20px; }
   .hero-copy { padding: 0 16px; }
-  .hero-mark { width: 160px; height: 116px; }
+  .hero-mark { width: 140px; height: 140px; }
   .site-footer { margin-left: 16px; margin-right: 16px; }
 }
 
